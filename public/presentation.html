@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 border-box">
+    <title>Project Sentinel - AI Multi-Agent Cybersecurity Presentation</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .neo-shadow {
+            box-shadow: 0 0 15px rgba(0, 255, 156, 0.15);
+        }
+        .neo-shadow-lg {
+            box-shadow: 0 0 35px rgba(0, 255, 156, 0.25);
+        }
+        .neo-border {
+            border: 1px solid rgba(0, 255, 156, 0.2);
+        }
+        .neo-border-active {
+            border: 1.5px solid #00FF9C;
+        }
+        .slide {
+            display: none;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: scale(0.98);
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 255, 156, 0.04) 50%,
+                rgba(0, 255, 156, 0.04)
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#00FF9C',
+                            dark: '#00cc7d',
+                            light: '#b3ffd8',
+                        },
+                        cyber: {
+                            dark: '#0a0a0a',
+                            subtle: '#141414',
+                            gray: '#3f3f46',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="scanline min-h-screen text-slate-100 flex flex-col justify-between overflow-hidden relative select-none">
+
+    <!-- Global Cyber Lines Background -->
+    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <div class="absolute top-10 left-10 w-96 h-96 border border-brand rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 border border-[#22d3ee] rounded-full filter blur-3xl"></div>
+    </div>
+
+    <!-- Header Stats -->
+    <header class="w-full border-b border-zinc-900 bg-black/80 backdrop-blur px-6 py-4 flex justify-between items-center z-10 relative select-none">
+        <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            <div>
+                <span class="text-[9px] uppercase tracking-widest text-slate-500 font-bold block">Demo Slides Version 1.0</span>
+                <span class="font-display font-bold text-xs uppercase tracking-tight text-white flex items-center gap-1.5">
+                    PROJECT_SENTINEL <span class="text-brand font-black">//</span> COMMAND_CORE
+                </span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs font-mono">
+            <div class="text-right hidden sm:block">
+                <span class="text-[9px] text-zinc-500 uppercase block">Slide Index</span>
+                <span id="slide-index" class="text-brand font-bold">1 / 6</span>
+            </div>
+            <a href="/" class="px-3 py-1.5 rounded bg-brand/10 border border-brand/40 text-brand text-[10px] font-bold uppercase tracking-wider hover:bg-brand/20 hover:border-brand transition-all neo-shadow select-none">
+                Interactive App
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Slide Stage Area -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-6 py-4 flex items-center justify-center z-10 relative">
+
+        <!-- Slide 1: Welcome / Main Landing -->
+        <section id="slide-1" class="slide active flex-col w-full text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/30 rounded-full text-brand text-xs font-mono font-bold tracking-widest uppercase mx-auto animate-bounce">
+                🚀 Multi-Agent System Demonstration
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight uppercase tracking-tight">
+                CRACKING THE CODE <br/>
+                WITH <span class="text-brand drop-shadow-[0_0_12px_rgba(0,255,156,0.5)]">PROJECT SENTINEL</span>
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto font-sans leading-relaxed">
+                An advanced AI multi-agent cascade security platform designed to automatically analyze code commits, server telemetry logs, configuration files, and compliance rules in real time.
+            </p>
+            <div class="p-4 bg-zinc-950/60 rounded-xl max-w-md mx-auto border border-zinc-850 neo-shadow flex items-center gap-4 text-left">
+                <div class="w-12 h-12 rounded-lg bg-zinc-900 border border-brand/20 flex items-center justify-center text-brand font-mono text-xl font-bold animate-pulse">
+                    5
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono uppercase text-brand font-bold tracking-wide">Active Diagnostic Nodes</h3>
+                    <p class="text-[11px] text-zinc-400 leading-normal font-sans">Sequential pipeline checking, CVE Intel mappings, and automatic remediation generation.</p>
+                </div>
+            </div>
+            <div class="text-xs text-zinc-500 font-mono select-none pt-4">
+                Use <span class="px-1.5 py-0.5 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Left Arrow</span> &amp; <span class="px-1.5 py-0.5 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Right Arrow</span> or buttons below to navigate slideshow
+            </div>
+        </section>
+
+        <!-- Slide 2: The Core DevSecOps Problem -->
+        <section id="slide-2" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">01 // Problem Space</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">THE TELEMETRY OVERLOAD GULF</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                <div class="p-5 rounded-lg bg-zinc-900/60 border border-zinc-850 space-y-3">
+                    <div class="text-rose-400 font-bold font-mono text-xs uppercase flex items-center gap-1.5">
+                        ⚠️ Fragmentation Bottlenecks
+                    </div>
+                    <ul class="space-y-2.5 text-xs text-zinc-400">
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-400 font-bold select-none">•</span>
+                            <div>
+                                <strong class="text-slate-200">Disjointed Observability Trails:</strong>
+                                Cloud configs, server log blocks, source code repos, and policy sheets sit in isolated silo repositories.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-400 font-bold select-none">•</span>
+                            <div>
+                                <strong class="text-slate-200">Manual Review Stall:</strong>
+                                Analyzing a zero-day exploit requires security response engineers to manually search threat intelligence catalogs and draft policy controls.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-5 rounded-lg bg-brand/5 border border-brand/20 space-y-3">
+                    <div class="text-brand font-bold font-mono text-xs uppercase flex items-center gap-1.5">
+                        🛡️ The Sentinel Shield Solution
+                    </div>
+                    <ul class="space-y-2.5 text-xs text-zinc-400">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand font-bold select-none">•</span>
+                            <div>
+                                <strong class="text-slate-200">Unified Multi-Agent Pipeline:</strong>
+                                Five autonomous expert cyber agents cascade tasks to ingest, cross-reference, scan, isolate, and verify postures sequentially.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand font-bold select-none">•</span>
+                            <div>
+                                <strong class="text-slate-200">Continuous Ingestion Loop:</strong>
+                                Simulated live pipeline injects templates, audits anomalies, writes patch blue-prints, and publishes NIST audits dynamically.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-zinc-950/80 p-3.5 border border-zinc-900 rounded font-mono text-[10.5px] text-[#00FF55] text-left">
+                🚀 CONSOLE_EMIT: "Deploying multi-node state graph telemetry orchestrator on clusters..."
+            </div>
+        </section>
+
+        <!-- Slide 3: Multi-Agent Cascade Flow -->
+        <section id="slide-3" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">02 // Core Architecture</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">SPECIALIZED SECURITY AGENTS CASCADE</h2>
+            </div>
+
+            <p class="text-xs text-zinc-400 text-left">
+                Our application implements a custom **LangGraph sequential execution plan** composed of five specialize AI agents. Each agent passes state payload increments to the next node:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-left font-mono">
+                <!-- Log Monitor -->
+                <div class="p-3 bg-zinc-900/60 border border-zinc-850 rounded flex flex-col justify-between text-xs hover:border-brand transition-all">
+                    <div>
+                        <div class="text-[#00FF9C] uppercase font-bold text-[9px] mb-1">NODE 01</div>
+                        <h4 class="text-white font-bold text-xs">LOG MONITOR</h4>
+                        <p class="text-[10px] text-zinc-400 mt-1 font-sans">Filters active patterns, extraction checks, SQLi, Log4J.</p>
+                    </div>
+                </div>
+
+                <!-- Threat Intel -->
+                <div class="p-3 bg-zinc-900/60 border border-zinc-850 rounded flex flex-col justify-between text-xs hover:border-brand transition-all">
+                    <div>
+                        <div class="text-amber-400 uppercase font-bold text-[9px] mb-1">NODE 02</div>
+                        <h4 class="text-white font-bold text-xs">THREAT ORACLE</h4>
+                        <p class="text-[10px] text-zinc-400 mt-1 font-sans">Cross-references zero-day exploits &amp; active CVE tags.</p>
+                    </div>
+                </div>
+
+                <!-- Vuln Scanner -->
+                <div class="p-3 bg-zinc-900/60 border border-zinc-850 rounded flex flex-col justify-between text-xs hover:border-brand transition-all">
+                    <div>
+                        <div class="text-blue-400 uppercase font-bold text-[9px] mb-1">NODE 03</div>
+                        <h4 class="text-white font-bold text-xs">SAST SCANNER</h4>
+                        <p class="text-[10px] text-zinc-400 mt-1 font-sans">Executes code-level audits for SSRF, injections, weak keys.</p>
+                    </div>
+                </div>
+
+                <!-- Incident Response -->
+                <div class="p-3 bg-zinc-900/60 border border-zinc-850 rounded flex flex-col justify-between text-xs hover:border-brand transition-all">
+                    <div>
+                        <div class="text-rose-400 uppercase font-bold text-[9px] mb-1">NODE 04</div>
+                        <h4 class="text-white font-bold text-xs">CONTAINMENT</h4>
+                        <p class="text-[10px] text-zinc-400 mt-1 font-sans">Establishes isolate firewalls &amp; network blockade actions.</p>
+                    </div>
+                </div>
+
+                <!-- Policy Checker -->
+                <div class="p-3 bg-zinc-900/60 border border-zinc-850 rounded flex flex-col justify-between text-xs hover:border-brand transition-all">
+                    <div>
+                        <div class="text-violet-400 uppercase font-bold text-[9px] mb-1">NODE 05</div>
+                        <h4 class="text-white font-bold text-xs">COMPLIANCE</h4>
+                        <p class="text-[10px] text-zinc-400 mt-1 font-sans">Validates container status against NIST/CIS rule blocks.</p>
+                    </div>
+                </di            <!-- Graph Connection Lines Visual Illustration -->
+            <div class="flex justify-between items-center bg-zinc-950 p-2.5 rounded border border-zinc-900 text-[10px] text-slate-500 font-mono">
+                <span>[INPUT]</span>
+                <span class="text-brand">→</span>
+                <span>LOG_FILTER</span>
+                <span class="text-brand">→</span>
+                <span>CVE_ORACLE</span>
+                <span class="text-brand">→</span>
+                <span>CODE_SAST</span>
+                <span class="text-brand">→</span>
+                <span>INCIDENT_REMEDY</span>
+                <span class="text-brand">→</span>
+                <span>NIST_COMPLIANCE</span>
+                <span class="text-cyan-400">→</span>
+                <span class="text-[#00FF55]">[GEMINI BLUEPRINT]</span>
+            </div>
+        </section>
+
+        <!-- Slide 4: Agentic AI & LangGraph State routing -->
+        <section id="slide-4" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">03 // Agentic AI &amp; workflows</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">ORCHESTRATIN ACTIONS VIA LANGGRAPH</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="p-5 bg-zinc-900/60 border border-zinc-850 rounded-lg space-y-4 md:col-span-7 text-left">
+                    <h3 class="text-sm font-display font-semibold uppercase text-pink-400">Autonomous State transition &amp; Routing</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed font-sans">
+                        At the heart of Project Sentinel sits a cyclical state machine powered by <strong>LangGraph</strong>. Rather than running simple disconnected API calls, security tasks are modeled as graph nodes operating on a shared, strictly typed State.
+                    </p>
+                    <p class="text-xs text-zinc-400 leading-relaxed font-sans">
+                        By integrating LangGraph, we can define <strong>Conditional Edge guards</strong>. For instance, if the Vulnerability Scan returns a critical severe exploit, the graph routes execution immediately to the containment node for active proxy blockades.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-zinc-950 border border-zinc-850 rounded-lg md:col-span-5 text-left font-mono text-[9px] leading-relaxed">
+                    <div class="text-pink-400 font-bold mb-1 uppercase text-[10px]">LangGraph Execution Map</div>
+                    <div class="text-slate-500 mb-1"># State transitions &amp; guard rails</div>
+                    <div class="text-zinc-300">
+                        workflow = StateGraph(SecurityState)<br />
+                        workflow.add_node("Monitor", run_log_monitor)<br />
+                        workflow.add_node("Intel", run_threat_oracle)<br />
+                        workflow.add_node("Sast", run_vuln_scanner)<br />
+                        workflow.add_node("Contain", run_contain_node)<br />
+                        <br />
+                        <span class="text-brand"># Conditional routing rule</span><br />
+                        workflow.add_conditional_edges(<br />
+                        &nbsp;&nbsp;"Sast",<br />
+                        &nbsp;&nbsp;should_isolate_route,<br />
+                        &nbsp;&nbsp;{"isolate": "Contain", "clean": "Post-Policy"}<br />
+                        )
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: RAG Pipelines & LangChain Core -->
+        <section id="slide-5" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">04 // Retrieval-Augmented Generation</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">KNOWLEDGE RECOVERY VIA LANGCHAIN</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left font-sans">
+                <div class="p-5 rounded-lg bg-zinc-900/60 border border-zinc-850 space-y-3">
+                    <h3 class="text-sm font-display font-medium text-blue-400 uppercase">Context Augmentation &amp; Document Parsing</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed text-justify">
+                        To guarantee high fidelity and completely eliminate model hallucinations, Sentinel integrates <strong>LangChain</strong> as its context management fabric. Unstructured server logs and config files are chunked into structured security schemas.
+                    </p>
+                    <p class="text-xs text-zinc-400 leading-relaxed text-justify">
+                        The RAG system correlates real-time input templates directly with local vector rules databases and known CVE indices, appending verified mitigating directives alongside the prompt.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <div class="p-3 bg-zinc-950 border border-zinc-850 rounded flex gap-3 items-start select-none">
+                        <div class="text-blue-400 font-mono text-[10px] font-bold">1</div>
+                        <div>
+                            <h4 class="text-xs text-white font-bold font-mono">LANGCHAIN TEXT SPLITTERS</h4>
+                            <p class="text-[10px] text-zinc-400 leading-normal font-sans">Cleans, slices, and processes complex server log files so context sizes match prompt parameters.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-zinc-950 border border-zinc-850 rounded flex gap-3 items-start select-none">
+                        <div class="text-cyan-400 font-mono text-[10px] font-bold">2</div>
+                        <div>
+                            <h4 class="text-xs text-white font-bold font-mono">MITRE CVE RAG MAPPING</h4>
+                            <p class="text-[10px] text-zinc-400 leading-normal font-sans">Pulls relevant historical security signatures and vulnerability descriptions into active workspace memory.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-zinc-950 border border-zinc-850 rounded flex gap-3 items-start select-none">
+                        <div class="text-emerald-400 font-mono text-[10px] font-bold">3</div>
+                        <div>
+                            <h4 class="text-xs text-white font-bold font-mono">COMPLIANCE CONTROL BINDINGS</h4>
+                            <p class="text-[10px] text-zinc-400 leading-normal font-sans">Aligns generated diagnostic outputs directly with official checklists like NIST SP 800 standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Autopilot Telemetry Generator -->
+        <section id="slide-6" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">05 // Continuous Validation</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">AUTOPILOT TELEMETRY STREAMER</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="p-5 bg-zinc-900/60 border border-zinc-850 rounded-lg space-y-4 md:col-span-7 text-left">
+                    <h3 class="text-sm font-display font-semibold uppercase text-brand">Autonomous Log &amp; Config Ingest</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed font-sans">
+                        Rather than being a static dashboard, Project Sentinel contains a **built-in Telemetry Stream Generator Agent** that acts as simulated live server feeds. 
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-400 font-mono">
+                        <li class="flex items-center gap-1.5">
+                            <span class="text-emerald-500">▶</span> Injects random snippets (Safe Configs &amp; Real Exploits)
+                        </li>
+                        <li class="flex items-center gap-1.5">
+                            <span class="text-emerald-500">▶</span> Feeds a high-capacity **FIFO Ingestion Queue**
+                        </li>
+                        <li class="flex items-center gap-1.5">
+                            <span class="text-emerald-500">▶</span> Updates real-time telemetry counters dynamically
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-zinc-950 border border-zinc-850 rounded-lg md:col-span-5 text-left font-mono">
+                    <div class="flex justify-between items-center text-[10px] border-b border-zinc-850 pb-2 mb-2">
+                        <span class="text-amber-400 font-bold">QUEUE_FIFO_MONITOR</span>
+                        <span class="animate-pulse bg-red-950/40 text-rose-450 px-1 border border-zinc-800 text-[9px] rounded">ACTIVE</span>
+                    </div>
+                    <div class="space-y-1.5 text-[10px]">
+                        <div class="bg-zinc-900/40 p-1.5 border border-zinc-800 rounded">
+                            <span class="text-blue-400">[SRC]</span> <strong class="text-zinc-300">rep-auth-service-sql.cve</strong>
+                            <div class="text-[9px] text-zinc-500">Status: QUEUED | Node: aws-node-secure</div>
+                        </div>
+                        <div class="bg-zinc-900/40 p-1.5 border border-zinc-800 rounded">
+                            <span class="text-[#00FF55]">[LOG]</span> <strong class="text-zinc-300">rep-nginx-access-safe.log</strong>
+                            <div class="text-[9px] text-zinc-500">Status: INTRODUCING | Node: nginx-front-1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900/20 p-3.5 border border-zinc-850 rounded text-center text-xs text-zinc-400 font-sans">
+                "Continuous automated feeds let security experts stress-test their active systems without typing manual codes."
+            </div>
+        </section>
+
+        <!-- Slide 7: Real-time Reports & Interactive Playbook -->
+        <section id="slide-7" class="slide flex-col w-full space-y-6">
+            <div class="text-left space-y-1">
+                <span class="text-xs text-brand font-mono uppercase font-semibold">06 // Continuous Remediations</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">INTERACTIVE MITIGATION PLAYBOOKS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                <div class="p-5 rounded-lg bg-zinc-900/60 border border-zinc-850 space-y-4">
+                    <h3 class="text-sm font-display font-bold uppercase text-brand">Real-Time Reports Database</h3>
+                    <p class="text-xs text-zinc-400 leading-normal font-sans text-justify">
+                        Every execution creates an audit entry logged securely. Users can browse, query, and load historic analysis logs. Selecting any historical report populates the live workspace instantly, allowing deep structural comparisons.
+                    </p>
+                    <div class="flex gap-2 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-emerald-950 border border-emerald-900 text-brand rounded">OK</span>
+                        <span class="px-2 py-0.5 bg-amber-950 border border-amber-900 text-amber-400 rounded">QUEUED</span>
+                        <span class="px-2 py-0.5 bg-cyan-950 border border-cyan-900 text-cyan-400 rounded">SCANNING</span>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-lg bg-zinc-900/60 border border-zinc-850 space-y-4">
+                    <h3 class="text-sm font-display font-bold uppercase text-blue-400">Adaptive Interactive Playbook</h3>
+                    <p class="text-xs text-zinc-400 leading-normal font-sans text-justify">
+                        Once threat blueprints are aggregated, the platform presents step-by-step remediation protocols. Security engineers can check off isolation, code correction, and verification steps in real time, locking in compliance configurations immediately.
+                    </p>
+                    <div class="border border-zinc-800 rounded bg-zinc-950 p-2 font-mono text-[10px] flex items-center justify-between text-zinc-400">
+                        <span>[x] ISOLATION: Firewall configured</span>
+                        <span class="text-brand font-bold text-[9px]">COMPLETED</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-900 flex justify-between items-center text-xs text-zinc-400 font-mono">
+                <span>RAG Matches: SQL Injection, Log4j</span>
+                <span class="text-brand">Standard: NIST SP 800-53</span>
+            </div>
+        </section>
+
+        <!-- Slide 8: Continuous Summary / Interactive Demo Guide -->
+        <section id="slide-8" class="slide flex-col w-full text-center space-y-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                KEY VALUE ADVANTAGE
+            </h2>
+            <p class="text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                Project Sentinel delivers critical architectural capability, bringing intelligence and modular feedback straight to DevSecOps pipelines.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left font-sans select-none">
+                <div class="p-4 bg-zinc-900/40 border border-zinc-850 rounded-lg text-center">
+                    <div class="text-xl font-bold text-brand uppercase mb-1">99%</div>
+                    <div class="text-xs text-zinc-300 font-semibold mb-1 uppercase">Automated Detection</div>
+                    <p class="text-[10px] text-zinc-500">Autonomous continuous pipelines catch anomalies instantly before merge cycles.</p>
+                </div>
+                <div class="p-4 bg-zinc-900/40 border border-zinc-850 rounded-lg text-center">
+                    <div class="text-xl font-bold text-brand uppercase mb-1">&lt;5s</div>
+                    <div class="text-xs text-zinc-300 font-semibold mb-1 uppercase">Analysis Cadence</div>
+                    <p class="text-[10px] text-zinc-500">Optimized multi-agent sequence evaluates multiple vector nodes rapidly.</p>
+                </div>
+                <div class="p-4 bg-zinc-900/40 border border-zinc-850 rounded-lg text-center">
+                    <div class="text-xl font-bold text-brand uppercase mb-1">100%</div>
+                    <div class="text-xs text-zinc-300 font-semibold mb-1 uppercase">Traceable Compliance</div>
+                    <p class="text-[10px] text-zinc-500">Binds logs, config fixes, and playbooks tightly into NIST regulatory reports.</p>
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <a href="/" class="inline-flex px-6 py-2.5 bg-brand text-black font-display font-black uppercase text-xs tracking-wider rounded-lg border-2 border-brand hover:bg-black hover:text-brand hover:border-brand transition-all neo-shadow">
+                    LAUNCH ACTIVE MONITORING COCKPIT
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide Navigation Controllers (Bottom bar) -->
+    <footer class="w-full border-t border-zinc-900 bg-black/85 backdrop-blur px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3 z-10 relative">
+        <div class="flex items-center gap-2">
+            <button id="btn-prev" onclick="changeSlide(-1)" class="px-3.5 py-1.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-bold font-mono tracking-wide uppercase hover:bg-zinc-800 hover:text-white hover:border-zinc-700 transition-all">
+                ◀ PREV
+            </button>
+            <button id="btn-next" onclick="changeSlide(1)" class="px-3.5 py-1.5 rounded bg-brand text-black text-xs font-bold font-mono tracking-wide uppercase hover:bg-black hover:text-brand hover:border-brand transition-all neo-shadow">
+                NEXT ▶
+            </button>
+        </div>
+
+        <!-- Progress bar markers indicator -->
+        <div class="flex items-center gap-1.5">
+            <span onclick="setSlide(1)" class="slide-indicator w-7 h-1.5 rounded bg-brand cursor-pointer transition-all"></span>
+            <span onclick="setSlide(2)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(3)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(4)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(5)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(6)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(7)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+            <span onclick="setSlide(8)" class="slide-indicator w-7 h-1.5 rounded bg-zinc-800 cursor-pointer transition-all"></span>
+        </div>
+
+        <div class="text-zinc-500 font-mono text-[9px] uppercase">
+            Designed for Project Sentinel Demo Pitch
+        </div>
+    </footer>
+
+    <!-- Slide Carousel Logic -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function showSlide(index) {
+            if (index < 1) index = 1;
+            if (index > totalSlides) index = totalSlides;
+
+            currentSlide = index;
+
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                const s = document.getElementById(`slide-${i}`);
+                if (s) {
+                    s.classList.remove('active');
+                }
+            }
+
+            // Show active slide
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                // Force a tiny layout reflow prior to adding active CSS class transitions
+                void activeSlide.offsetWidth;
+                activeSlide.classList.add('active');
+            }
+
+            // Set slide index label
+            const label = document.getElementById('slide-index');
+            if (label) {
+                label.innerText = `${currentSlide} / ${totalSlides}`;
+            }
+
+            // Update Progress bar markers
+            const indicators = document.getElementsByClassName('slide-indicator');
+            for (let i = 0; i < indicators.length; i++) {
+                if (i === currentSlide - 1) {
+                    indicators[i].classList.remove('bg-zinc-800');
+                    indicators[i].classList.add('bg-brand');
+                } else {
+                    indicators[i].classList.remove('bg-brand');
+                    indicators[i].classList.add('bg-zinc-800');
+                }
+            }
+
+            // Lock navigation buttons boundary
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            if (btnPrev) {
+                btnPrev.disabled = currentSlide === 1;
+                btnPrev.style.opacity = currentSlide === 1 ? '0.4' : '1';
+            }
+            if (btnNext) {
+                btnNext.disabled = currentSlide === totalSlides;
+                btnNext.style.opacity = currentSlide === totalSlides ? '0.4' : '1';
+            }
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function setSlide(index) {
+            showSlide(index);
+        }
+
+        // Attach global keycode listeners for Arrow navigations and keyboard spacebar
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space' || e.keyCode === 32) {
+                if (currentSlide < totalSlides) {
+                    e.preventDefault();
+                    changeSlide(1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 1) {
+                    e.preventDefault();
+                    changeSlide(-1);
+                }
+            }
+        });
+
+        // Initialize slideshow
+        showSlide(1);
+    </script>
+</body>
+</html>

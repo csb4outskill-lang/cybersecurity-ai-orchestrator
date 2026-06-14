@@ -1,0 +1,6 @@
+{
+  "name": "Cybersecurity AI Orchestrator",
+  "description": "An AI-driven threat response system coordinating Log, Threat Intel, Vulnerability, Incident Response, and Compliance agents to analyze and remediate threats in real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

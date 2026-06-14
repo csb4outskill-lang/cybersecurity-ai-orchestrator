@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Space Mono', monospace;
+    background-color: #050505;
+    color: #00ff9c;
+  }
+}
+
+/* Custom fonts utilities */
+.font-mono-custom {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-syncopate {
+  font-family: 'Syncopate', sans-serif;
+}
+
+/* Brutalist style details */
+.brutalist-border {
+  border: 1px solid #00ff9c;
+}
+
+.brutalist-border-thick {
+  border: 2px solid #00ff9c;
+}
+
+.glow-text {
+  text-shadow: 0 0 8px rgba(0, 255, 156, 0.4);
+}
+
+.glow-border {
+  box-shadow: 0 0 10px rgba(0, 255, 156, 0.15);
+}
+
+/* Animated scanline overlay */
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 156, 0.12);
+  position: absolute;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: move-scanline 6s linear infinite;
+}
+
+@keyframes move-scanline {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* Scrollbar tuning for terminal dashboard */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020202;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff9c;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00cc7d;
+}
